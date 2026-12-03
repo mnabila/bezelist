@@ -931,21 +931,93 @@ a.card:hover,
   }
 }
 
-.exp-tasks-title {
-  font-size: 1.75rem;
-  margin-bottom: 1.5rem;
-  text-transform: none;
-  font-weight: 900;
+/* Experience detail: framed window panels (reuses .exp-win-head / .win-dots) */
+.exp-main {
+  display: grid;
+  gap: 1.75rem;
+  min-width: 0;
 }
-.exp-tasks-list {
-  list-style: disc;
-  padding-left: 1.5rem;
-  margin: 0 0 2rem;
+.exp-panel {
+  background: var(--surface);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow);
 }
-.exp-tasks-list li {
-  margin-bottom: 1rem;
-  font-size: 1.1rem;
+.exp-win-head.is-lime {
+  background: var(--accent-lime);
+  color: #000;
+}
+.exp-win-head.is-pink {
+  background: var(--accent-pink);
+  color: #000;
+}
+.exp-win-head.is-lime .win-dots span,
+.exp-win-head.is-pink .win-dots span {
+  background: var(--ink);
+}
+.exp-panel-body {
+  padding: 1.4rem 1.5rem;
+}
+.exp-detail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.exp-detail-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 1rem;
   line-height: 1.5;
+  color: var(--ink);
+}
+.exp-detail-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+}
+.exp-impact-list li::before {
+  background: var(--accent-lime);
+}
+.exp-spec {
+  margin: 0;
+}
+.exp-spec > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: var(--border-w) solid var(--ink);
+}
+.exp-spec > div:last-child {
+  border-bottom: 0;
+}
+.exp-spec dt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.exp-spec dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.exp-aside {
+  display: grid;
+  gap: 1.5rem;
+}
+.exp-prose {
+  margin-top: 0.25rem;
 }
 
 /* ============================================================
@@ -1627,7 +1699,7 @@ a.card:hover,
   margin-top: 1.1rem;
 }
 @utility post-body {
-  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding-top: clamp(1rem, 2vw, 1.5rem);
   & .prose {
     max-width: 62ch;
   }
@@ -2374,13 +2446,14 @@ a.card:hover,
 
 .article-hero {
   position: relative;
-  padding-block: clamp(2rem, 5vw, 3.75rem);
+  padding-top: clamp(2rem, 5vw, 3.75rem);
+  padding-bottom: clamp(1.3rem, 3.3vw, 2.5rem);
   border-bottom: var(--border-w) solid var(--ink);
   background-image: radial-gradient(var(--grid-dot) 1.5px, transparent 1.6px);
   background-size: 1.75rem 1.75rem;
 }
 .article-banner {
-  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  margin-top: clamp(1rem, 2.6vw, 1.65rem);
 }
 .article-banner .slideshow {
   height: auto;
@@ -2470,6 +2543,10 @@ a.card:hover,
   line-height: 1;
   font-size: clamp(2.2rem, 6vw, 4rem);
 }
+.article-hero .exp-org {
+  margin: -0.7rem 0 1rem;
+  font-size: 1rem;
+}
 .article-meta {
   display: flex;
   flex-wrap: wrap;
@@ -2492,6 +2569,11 @@ a.card:hover,
 .am-chip:first-child {
   background: var(--accent);
   color: var(--on-primary);
+}
+/* tight gap below the hero: beat .section's padding-block (same specificity,
+   compiled later) with a compound selector; the body is always inside .post */
+.post .post-body {
+  padding-top: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 
 .toc-win {

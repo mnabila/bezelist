@@ -3,20 +3,7 @@
   <article class="post">
     <div class="read-progress" aria-hidden="true"><span id="read-bar"></span></div>
 
-    <header class="article-hero">
-      <div class="wrap">
-        <a class="link-arrow link-back" href="{{ .Parent.RelPermalink }}"><i class="fa-solid fa-arrow-left"></i> {{ .Parent.LinkTitle }}</a>
-        <h1>{{ .Title }}</h1>
-        <div class="article-meta">
-          <span class="am-chip"><i class="fa-solid fa-calendar-day"></i> {{ .Date | time.Format "Jan 2, 2006" }}</span>
-          {{ with .ReadingTime }}<span class="am-chip"><i class="fa-solid fa-clock"></i> {{ . }} min read</span>{{ end }}
-          {{ with .WordCount }}<span class="am-chip">{{ . }} words</span>{{ end }}
-        </div>
-        {{ with .GetTerms "tags" }}
-          <div class="tag-row article-tags">{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
-        {{ end }}
-      </div>
-    </header>
+    {{ partial "article-hero.html" . }}
 
     {{ with partial "project-images.html" . }}
       <div class="wrap article-banner">{{ partial "slideshow.html" (dict "images" . "alt" (printf "%s banner" $.Title)) }}</div>

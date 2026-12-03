@@ -1,35 +1,53 @@
 {{ define "main" }}
-  <article class="post">
-    <section class="page-head">
-      <div class="wrap post-head">
-        <a class="link-arrow link-back" href="{{ "/#experience" | relURL }}"><i class="fa-solid fa-arrow-left"></i> Experience</a>
-        <h1>{{ .Params.role }}</h1>
-        <p class="exp-org">{{ .Title }}{{ with .Params.location }} &middot; {{ . }}{{ end }}</p>
-        <p class="meta">
-          {{ partial "period.html" .Params }}
-          {{- with .Params.workmode }} &middot; {{ . }}{{ end }}
-          {{- with .Params.worktype }} &middot; {{ . }}{{ end }}
-        </p>
-      </div>
-    </section>
+  <article class="post exp-detail">
+    {{ partial "article-hero.html" . }}
 
     <section class="section post-body">
-      <div class="wrap exp-layout{{ if .Params.technologies }} has-aside{{ end }}">
-        <div class="prose post-content">
+      <div class="wrap exp-layout has-aside">
+        <div class="exp-main">
           {{ with .Params.tasks }}
-            <h2 class="exp-tasks-title">What I did</h2>
-            <ul class="exp-tasks-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-          {{ end }}
-          {{ .Content }}
-        </div>
-        {{ with .Params.technologies }}
-          <aside class="exp-aside">
-            <div class="toc-inner">
-              <p class="toc-title">Tech</p>
-              <div class="tag-row">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</div>
+            <div class="exp-panel">
+              <div class="exp-win-head"><span class="win-dots"><span></span><span></span><span></span></span><span class="win-title">Responsibilities</span></div>
+              <div class="exp-panel-body">
+                <ul class="exp-detail-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+              </div>
             </div>
-          </aside>
-        {{ end }}
+          {{ end }}
+
+          {{ with .Params.impact }}
+            <div class="exp-panel">
+              <div class="exp-win-head is-lime"><span class="win-dots"><span></span><span></span><span></span></span><span class="win-title">Impact</span></div>
+              <div class="exp-panel-body">
+                <ul class="exp-detail-list exp-impact-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+              </div>
+            </div>
+          {{ end }}
+
+          {{ with .Content }}
+            <div class="prose post-content exp-prose">{{ . }}</div>
+          {{ end }}
+        </div>
+
+        <aside class="exp-aside">
+          <div class="exp-panel">
+            <div class="exp-win-head is-pink"><span class="win-dots"><span></span><span></span><span></span></span><span class="win-title">Details</span></div>
+            <dl class="exp-spec">
+              <div><dt>Period</dt><dd>{{ partial "period.html" .Params }}</dd></div>
+              {{ with .Params.workmode }}<div><dt>Mode</dt><dd>{{ . }}</dd></div>{{ end }}
+              {{ with .Params.worktype }}<div><dt>Type</dt><dd>{{ . }}</dd></div>{{ end }}
+              {{ with .Params.location }}<div><dt>Location</dt><dd>{{ . }}</dd></div>{{ end }}
+            </dl>
+          </div>
+
+          {{ with .Params.technologies }}
+            <div class="exp-panel">
+              <div class="exp-win-head"><span class="win-dots"><span></span><span></span><span></span></span><span class="win-title">Tech</span></div>
+              <div class="exp-panel-body">
+                <div class="tag-row">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</div>
+              </div>
+            </div>
+          {{ end }}
+        </aside>
       </div>
     </section>
   </article>
