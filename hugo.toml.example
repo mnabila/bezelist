@@ -27,6 +27,14 @@ theme = 'bezelist'
     highlight = 'great things.'
     chip = 'v2026'
 
+  # Quick stats (optional) - renders a grid under the About section
+  [[params.stats]]
+    num = '5+'
+    label = 'Years experience'
+  [[params.stats]]
+    num = '20+'
+    label = 'Projects shipped'
+
   # Site-wide labels for sections
   [params.sections]
     about = 'About'

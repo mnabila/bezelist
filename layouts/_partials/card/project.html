@@ -1,18 +1,40 @@
-{{/* Reusable project card. Context (.) is a project page. */}}
-<article class="card proj">
-  <div class="proj-body">
-    <h3 class="proj-name"><a class="proj-title-link" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    {{ with .Params.description }}<p class="proj-desc">{{ . }}</p>{{ end }}
-    {{ if or .Params.languages .Params.tools }}
-      <div class="tag-row proj-tags">
-        {{ range sort .Params.languages }}<span class="tag">{{ . }}</span>{{ end }}
-        {{ range sort .Params.tools }}<span class="tag">{{ . }}</span>{{ end }}
-      </div>
-    {{ end }}
-  </div>
-  {{ with .Params.repository }}
-    <div class="proj-footer">
-      <a class="proj-link" href="{{ . }}" rel="noopener" target="_blank">Source &rarr;</a>
+{{/* Project card. Context (.) is a project page, or a dict {page, featured}. */}}
+{{ $p := . }}
+{{ $featured := false }}
+{{ if reflect.IsMap . }}{{ $p = .page }}{{ $featured = .featured }}{{ end }}
+{{ with $p }}
+  <article class="proj-card{{ if $featured }} is-featured{{ end }}">
+    <div class="pc-thumb">
+      {{ $img := "" }}
+      {{ with .Params.image }}{{ $img = . | relURL }}{{ end }}
+      {{ if not $img }}{{ with .Resources.GetMatch "{index,cover,thumbnail,preview}.*" }}{{ $img = .RelPermalink }}{{ end }}{{ end }}
+      {{ if $img }}
+        <img src="{{ $img }}" alt="{{ .Title }} preview" loading="lazy">
+      {{ else }}
+        <span class="pc-ph" aria-hidden="true">{{ substr .Title 0 1 }}</span>
+      {{ end }}
+      {{ with .Params.category }}<span class="pc-cat">{{ . }}</span>{{ end }}
     </div>
-  {{ end }}
-</article>
+    <div class="pc-main">
+      <div class="pc-body">
+        <div class="pc-meta">
+          <span class="pc-year">{{ .Date.Format "2006" }}</span>
+          {{ with .Params.status }}<span class="pc-status pc-status--{{ . | urlize }}"><i></i>{{ . }}</span>{{ end }}
+        </div>
+        <h3 class="pc-name"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ with .Params.description }}<p class="pc-desc">{{ . }}</p>{{ end }}
+        {{ if or .Params.languages .Params.tools }}
+          <div class="tag-row pc-tags">
+            {{ range sort .Params.languages }}<span class="tag">{{ . }}</span>{{ end }}
+            {{ range sort .Params.tools }}<span class="tag">{{ . }}</span>{{ end }}
+          </div>
+        {{ end }}
+      </div>
+      <div class="pc-foot">
+        {{ with .Params.demo }}<a class="pc-btn pc-btn--live" href="{{ . }}" rel="noopener" target="_blank">Live <i class="fa-solid fa-arrow-up-right-from-square"></i></a>{{ end }}
+        {{ with .Params.repository }}<a class="pc-btn" href="{{ . }}" rel="noopener" target="_blank">Source <i class="fa-brands fa-github"></i></a>{{ end }}
+        <a class="pc-btn pc-btn--ghost" href="{{ .RelPermalink }}">Details <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </article>
+{{ end }}

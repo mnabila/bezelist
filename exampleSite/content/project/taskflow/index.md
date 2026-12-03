@@ -6,6 +6,9 @@ type = 'project'
 description = 'A lightweight job queue for Go that persists tasks in PostgreSQL, so you get durable background work without running a separate broker.'
 image = ''
 repository = 'https://github.com/example/taskflow'
+demo = 'https://taskflow.example.dev'
+category = 'Go library'
+status = 'Shipped'
 languages = ['go']
 tools = ['postgresql', 'docker']
 +++

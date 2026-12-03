@@ -40,6 +40,20 @@ ignoreFiles = ['/bezelist/content/']
     highlight = 'boring.'
     chip = 'v2026 / shipping'
 
+  # Quick stats (optional) - renders a grid under the About section
+  [[params.stats]]
+    num = '6+'
+    label = 'Years shipping'
+  [[params.stats]]
+    num = '30+'
+    label = 'Services in prod'
+  [[params.stats]]
+    num = '99.9%'
+    label = 'Uptime'
+  [[params.stats]]
+    num = '12'
+    label = 'Open-source repos'
+
   # Site-wide labels for sections
   [params.sections]
     about = 'Who I am'

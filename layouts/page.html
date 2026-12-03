@@ -1,28 +1,33 @@
 {{ define "main" }}
   {{ $hasToc := gt (len .Fragments.Headings) 0 }}
   <article class="post">
-    <section class="page-head">
-      <div class="wrap post-head">
+    <div class="read-progress" aria-hidden="true"><span id="read-bar"></span></div>
+
+    <header class="article-hero">
+      <div class="wrap">
         <a class="link-arrow link-back" href="{{ .Parent.RelPermalink }}"><i class="fa-solid fa-arrow-left"></i> {{ .Parent.LinkTitle }}</a>
         <h1>{{ .Title }}</h1>
-        <p class="meta">
-          {{ .Date | time.Format "January 2, 2006" }}
-          {{ with .ReadingTime }} &middot; {{ . }} min read{{ end }}
-          {{ with .WordCount }} &middot; {{ . }} words{{ end }}
-        </p>
+        <div class="article-meta">
+          <span class="am-chip"><i class="fa-solid fa-calendar-day"></i> {{ .Date | time.Format "Jan 2, 2006" }}</span>
+          {{ with .ReadingTime }}<span class="am-chip"><i class="fa-solid fa-clock"></i> {{ . }} min read</span>{{ end }}
+          {{ with .WordCount }}<span class="am-chip">{{ . }} words</span>{{ end }}
+        </div>
         {{ with .GetTerms "tags" }}
-          <div class="tag-row post-tags">{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
+          <div class="tag-row article-tags">{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
         {{ end }}
       </div>
-    </section>
+    </header>
 
     <section class="section post-body">
       <div class="wrap post-layout{{ if $hasToc }} has-toc{{ end }}">
         {{ if $hasToc }}
           <aside class="toc">
-            <div class="toc-inner">
-              <p class="toc-title">On this page</p>
-              {{ .TableOfContents }}
+            <div class="toc-win">
+              <div class="exp-win-head">
+                <div class="win-dots"><span></span><span></span><span></span></div>
+                <div class="win-title">contents</div>
+              </div>
+              <div class="toc-body">{{ .TableOfContents }}</div>
             </div>
           </aside>
         {{ end }}
@@ -50,6 +55,25 @@
                 </figure>
               {{ end }}
             </div>
+          </div>
+        </section>
+      {{ end }}
+    {{ end }}
+
+    {{ if eq .Section "blog" }}
+      {{ $others := slice }}
+      {{ range where site.RegularPages "Section" "blog" }}
+        {{ if ne .Permalink $.Permalink }}{{ $others = $others | append . }}{{ end }}
+      {{ end }}
+      {{ $others = first 4 (shuffle $others) }}
+      {{ with $others }}
+        <section class="section">
+          <div class="wrap">
+            <div class="section-head">
+              <h2>More posts</h2>
+              <a class="link-arrow" href="{{ "/blog" | relURL }}">All posts <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            {{ partial "post-timeline.html" . }}
           </div>
         </section>
       {{ end }}

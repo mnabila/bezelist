@@ -9,7 +9,7 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="grid-3">
+      <div class="proj-grid">
         {{ range .Pages.ByDate.Reverse }}
           {{ partial "card/project.html" . }}
         {{ else }}

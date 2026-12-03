@@ -1,9 +1,9 @@
 <div class="bg-ink text-page font-mono text-[0.74rem] font-bold tracking-[0.08em] uppercase">
   <div class="wrap flex items-center justify-between gap-4 py-2">
-    <span>{{ site.Params.banner.text }}</span>
+    <span class="min-w-0 truncate">{{ site.Params.banner.text }}</span>
     {{- $email := "#" -}}
     {{- range site.Params.social }}{{ if eq .name "Email" }}{{ $email = .url }}{{ end }}{{ end -}}
-    <a class="text-lime border-b-2 border-transparent hover:border-lime" href="{{ $email }}">{{ site.Params.banner.cta }} &rarr;</a>
+    <a class="shrink-0 whitespace-nowrap text-lime border-b-2 border-transparent hover:border-lime" href="{{ $email }}">{{ site.Params.banner.cta }} &rarr;</a>
   </div>
 </div>
 

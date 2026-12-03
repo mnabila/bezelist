@@ -2,29 +2,25 @@
   <section id="education" class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Education</h2>
+        <h2><span class="section-index">03_</span>Education</h2>
         <span class="eyebrow">{{ site.Params.sections.education }}</span>
       </div>
-      <div class="edu-list">
+      <div class="edu-grid">
         {{ range sort .Pages "Params.period_begin" "desc" }}
-          <article class="edu">
-  <div class="exp-win-head">
-    <div class="win-dots">
-      <span></span><span></span><span></span>
-    </div>
-    <div class="win-title">{{ .Title }}</div>
-  </div>
-  <div class="exp-win-body">
-    <div class="exp-when">
-      <span class="exp-period">{{ partial "period.html" .Params }}</span>
-      {{ with .Params.score }}<span class="exp-meta">GPA {{ . }}</span>{{ end }}
-    </div>
-    <div class="exp-body">
-      <h3>{{ .Params.degree }}</h3>
-      <p class="exp-org">{{ with .Params.location }}{{ . }}{{ end }}</p>
-    </div>
-  </div>
-</article>
+          <article class="edu-card">
+            <div class="exp-win-head">
+              <div class="win-dots"><span></span><span></span><span></span></div>
+              <div class="win-title"><i class="fa-solid fa-graduation-cap"></i> {{ .Title }}</div>
+            </div>
+            <div class="edu-body">
+              <h3 class="edu-degree">{{ .Params.degree }}</h3>
+              <div class="edu-meta">
+                <span class="edu-chip">{{ partial "period.html" .Params }}</span>
+                {{ with .Params.score }}<span class="edu-chip edu-chip-gpa">GPA {{ . }}</span>{{ end }}
+              </div>
+              {{ with .Params.location }}<p class="edu-loc"><i class="fa-solid fa-location-dot"></i> {{ . }}</p>{{ end }}
+            </div>
+          </article>
         {{ end }}
       </div>
     </div>

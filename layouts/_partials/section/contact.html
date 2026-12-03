@@ -1,32 +1,51 @@
 <section id="contact" class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2 class="text-balance">Let's work together</h2>
-      <span class="eyebrow">{{ site.Params.sections.contact }}</span>
-    </div>
-    <p class="about-lead mb-8">
-      I'm currently open to new opportunities and collaborations. 
-      Whether you have a project in mind or just want to say hi, my inbox is always open.
-    </p>
-    
-    <div class="grid grid-cols-1 gap-20">
-      <div class="flex flex-wrap gap-4">
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <div class="section-head">
+          <h2 class="text-balance"><span class="section-index">08_</span>Let's work together</h2>
+          <span class="eyebrow">{{ site.Params.sections.contact }}</span>
+        </div>
+        <p class="about-lead mb-8">
+          I'm currently open to new opportunities and collaborations.
+          Whether you have a project in mind or just want to say hi, my inbox is always open.
+        </p>
         {{- $email := "" -}}
         {{- $linkedin := "" -}}
         {{- range site.Params.social }}
           {{- if eq .name "Email" }}{{ $email = .url }}{{ end -}}
           {{- if eq .name "LinkedIn" }}{{ $linkedin = .url }}{{ end -}}
         {{- end -}}
-        {{- with $email }}
-          <a class="btn btn-primary" href="{{ . }}">
-            Send an Email <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        {{- end }}
-        {{- with $linkedin }}
-          <a class="btn" href="{{ . }}" rel="noopener" target="_blank">
-            LinkedIn <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        {{- end }}
+        <div class="flex flex-wrap gap-4">
+          {{- with $email }}
+            <a class="btn btn-primary" href="{{ . }}">Send an Email <i class="fa-solid fa-arrow-right"></i></a>
+          {{- end }}
+          {{- with $linkedin }}
+            <a class="btn" href="{{ . }}" rel="noopener" target="_blank">LinkedIn <i class="fa-solid fa-arrow-right"></i></a>
+          {{- end }}
+        </div>
+      </div>
+
+      <div class="hero-term" aria-hidden="true">
+        <div class="hero-term-bar">
+          <span class="term-dots"><i></i><i></i><i></i></span>
+          <span class="term-path">~/contact &mdash; terminal.sh</span>
+        </div>
+        <div class="hero-term-body">
+          <p class="term-line"><span class="term-prompt">$</span> whoami</p>
+          <p class="term-out">{{ site.Params.author.name }}</p>
+          <p class="term-line"><span class="term-prompt">$</span> status</p>
+          <p class="term-out">{{ site.Params.banner.text }}</p>
+          <p class="term-line"><span class="term-prompt">$</span> stack --active</p>
+          <div class="term-stack">
+            {{- range site.Params.author.stack }}<span class="term-tag">{{ . }}</span>{{ end }}
+          </div>
+          <p class="term-line"><span class="term-prompt">$</span> <span class="term-caret"></span></p>
+        </div>
+        <div class="hero-term-foot">
+          <span class="term-chip">{{ site.Params.hero.chip }}</span>
+          <span class="term-status"><i></i> available</span>
+        </div>
       </div>
     </div>
   </div>

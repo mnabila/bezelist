@@ -15,26 +15,8 @@
       </div>
     </div>
 
-    <div class="hero-term" aria-hidden="true">
-      <div class="hero-term-bar">
-        <span class="term-dots"><i></i><i></i><i></i></span>
-        <span class="term-path">~/{{ site.Title | lower }}</span>
-      </div>
-      <div class="hero-term-body">
-        <p class="term-line"><span class="term-prompt">$</span> whoami</p>
-        <p class="term-out">{{ site.Params.author.name }}</p>
-        <p class="term-line"><span class="term-prompt">$</span> groups</p>
-        <p class="term-out">{{ site.Params.author.subtitle }}</p>
-        <p class="term-line"><span class="term-prompt">$</span> stack --active</p>
-        <div class="term-stack">
-          {{- range site.Params.author.stack }}<span class="term-tag">{{ . }}</span>{{ end }}
-        </div>
-        <p class="term-line"><span class="term-prompt">$</span> <span class="term-caret"></span></p>
-      </div>
-      <div class="hero-term-foot">
-        <span class="term-chip">{{ site.Params.hero.chip }}</span>
-        <span class="term-status"><i></i> systems online</span>
-      </div>
+    <div class="hero-iso" aria-hidden="true">
+      {{ partial "isometric.html" . }}
     </div>
   </div>
 </section>

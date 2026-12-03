@@ -6,6 +6,9 @@ type = 'project'
 description = ''
 image = ''
 repository = ''
+demo = ''
+category = ''
+status = ''
 languages = []
 tools = []
 +++

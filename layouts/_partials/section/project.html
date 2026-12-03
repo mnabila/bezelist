@@ -3,15 +3,23 @@
   <section id="project" class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Projects</h2>
+        <h2><span class="section-index">06_</span>Projects</h2>
         <span class="eyebrow">{{ site.Params.sections.project }}</span>
       </div>
-<div class="grid grid-cols-1 gap-8 md:grid-cols-3">
-        {{ range first 6 $pages }}
-          {{ partial "card/project.html" . }}
+      {{ if $pages }}
+        <div class="proj-featured">
+          {{ partial "card/project.html" (dict "page" (index $pages 0) "featured" true) }}
+        </div>
+        {{ $rest := after 1 $pages }}
+        {{ if $rest }}
+          <div class="proj-grid">
+            {{ range first 6 $rest }}
+              {{ partial "card/project.html" . }}
+            {{ end }}
+          </div>
         {{ end }}
-      </div>
-      {{ if gt (len $pages) 6 }}
+      {{ end }}
+      {{ if gt (len $pages) 7 }}
         <div class="section-more">
           <a class="btn btn-primary" href="{{ .RelPermalink }}">See more projects <i class="fa-solid fa-arrow-right"></i></a>
         </div>

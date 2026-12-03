@@ -42,3 +42,63 @@ if (toggle && nav) {
     toggle.setAttribute("aria-expanded", String(open));
   });
 }
+
+// Randomize bento card sizes/fills per load; server-side classes are the no-JS fallback.
+(() => {
+  const grids = document.querySelectorAll(".blog-bento");
+  if (!grids.length) return;
+  const reset = ["bc-1x1", "bc-2x1", "bc-1x2", "bc-2x2", "fill-accent", "fill-lime", "fill-pink"];
+  const shapes = ["bc-1x1", "bc-1x1", "bc-2x1", "bc-2x1", "bc-1x2", "bc-2x2"];
+  const fills = ["fill-accent", "fill-lime", "fill-pink"];
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  grids.forEach((grid) => {
+    Array.from(grid.children).forEach((cell, i) => {
+      cell.classList.remove(...reset);
+      cell.classList.add(i === 0 ? "bc-2x1" : pick(shapes));
+      if (Math.random() < 0.45) cell.classList.add(pick(fills));
+    });
+  });
+})();
+
+// Reading progress bar on article pages.
+(() => {
+  const bar = document.getElementById("read-bar");
+  const post = document.querySelector(".post-content");
+  if (!bar || !post) return;
+  const update = () => {
+    const total = post.offsetHeight - innerHeight;
+    const scrolled = Math.min(Math.max(-post.getBoundingClientRect().top, 0), Math.max(total, 0));
+    bar.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + "%";
+  };
+  update();
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+})();
+
+// Hero isometric: randomize each block's colors on load, with 3D shading
+// (top = base, left = darker, right = light) for depth.
+(() => {
+  const svg = document.querySelector(".hero-iso svg");
+  if (!svg) return;
+  // [top, left (shaded), right (light)]
+  const ways = [
+    ["#7C4DFF", "#5a32d6", "#B9A2FF"],
+    ["#FF3EA5", "#cc2a81", "#FF9BCB"],
+    ["#B6FF00", "#8ecc00", "#E4FF8A"],
+    ["#00E5FF", "#00b3c9", "#9BF4FF"],
+    ["#FF9500", "#cc7600", "#FFC27A"],
+    ["#FFF000", "#d4c400", "#FFF88A"],
+  ];
+  const pick = () => ways[Math.floor(Math.random() * ways.length)];
+  svg.querySelectorAll(".iso-block").forEach((b) => {
+    const w = pick();
+    const set = (sel, c) => { const el = b.querySelector(sel); if (el) el.setAttribute("fill", c); };
+    set(".f-top", w[0]);
+    set(".f-left", w[1]);
+    set(".f-right", "#FFFFFF");
+  });
+  svg.querySelectorAll(".iso-accent").forEach((a) => {
+    const c = pick()[0];
+    a.setAttribute(a.getAttribute("fill") === "none" ? "stroke" : "fill", c);
+  });
+})();

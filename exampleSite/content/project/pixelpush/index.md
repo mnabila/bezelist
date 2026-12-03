@@ -6,6 +6,9 @@ type = 'project'
 description = 'A self-hosted image resizing proxy in Rust that caches derivatives on disk, so you can serve responsive images without a paid CDN add-on.'
 image = ''
 repository = 'https://github.com/example/pixelpush'
+demo = 'https://pixelpush.example.dev'
+category = 'Image proxy'
+status = 'WIP'
 languages = ['rust']
 tools = ['nginx', 'docker']
 +++

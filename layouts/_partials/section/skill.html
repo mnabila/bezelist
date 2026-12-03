@@ -2,22 +2,18 @@
   <section id="skill" class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Skills</h2>
+        <h2><span class="section-index">04_</span>Skills</h2>
         <span class="eyebrow">{{ site.Params.sections.skill }}</span>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="skills-bento">
         {{ range .Pages }}
-          <article class="exp skill">
+          <article class="skill-card">
             <div class="exp-win-head">
-              <div class="win-dots">
-                <span></span><span></span><span></span>
-              </div>
+              <div class="win-dots"><span></span><span></span><span></span></div>
               <div class="win-title">{{ .Title }}</div>
             </div>
             <div class="skill-win-body">
-              <div class="skill-desc">
-                {{ .Params.description }}
-              </div>
+              {{ with .Params.description }}<div class="skill-desc">{{ . }}</div>{{ end }}
               {{ with .Params.languages }}
                 <div class="skill-group">
                   <h4 class="skill-label">Languages</h4>

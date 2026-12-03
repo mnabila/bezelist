@@ -2,10 +2,24 @@
   <section id="about" class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>{{ .Title }}</h2>
+        <h2><span class="section-index">02_</span>{{ .Title }}</h2>
         <span class="eyebrow">{{ site.Params.sections.about }}</span>
       </div>
-      <p class="about-lead">{{ .Params.description }}</p>
+      <div class="about-card">
+        <p class="about-lead">{{ .Params.description }}</p>
+      </div>
+      {{ with site.Params.stats }}
+        <div class="stats-win">
+          <div class="stats-grid">
+            {{ range . }}
+              <div class="stats-cell">
+                <div class="s-num">{{ .num }}</div>
+                <div class="s-label">{{ .label }}</div>
+              </div>
+            {{ end }}
+          </div>
+        </div>
+      {{ end }}
     </div>
   </section>
 {{ end }}
