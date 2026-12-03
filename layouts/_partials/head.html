@@ -8,16 +8,18 @@
 <link rel="canonical" href="{{ .Permalink }}">
 
 {{- /* Open Graph / Twitter */}}
-{{- $socialImg := or .Params.image site.Params.socialImage "og-image.jpg" }}
+{{- $socialImg := "" }}
+{{- with (partial "project-images.html" .) }}{{ $socialImg = index . 0 }}{{ end }}
+{{- if not $socialImg }}{{ $socialImg = or site.Params.socialImage "og-image.jpg" | relURL }}{{ end }}
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:image" content="{{ $socialImg | relURL }}">
+<meta property="og:image" content="{{ $socialImg }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $desc }}">
-<meta name="twitter:image" content="{{ $socialImg | relURL }}">
+<meta name="twitter:image" content="{{ $socialImg }}">
 
 <link rel="icon" href="{{ "favicon.ico" | relURL }}">
 

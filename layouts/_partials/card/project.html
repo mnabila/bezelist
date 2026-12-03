@@ -5,11 +5,9 @@
 {{ with $p }}
   <article class="proj-card{{ if $featured }} is-featured{{ end }}">
     <div class="pc-thumb">
-      {{ $img := "" }}
-      {{ with .Params.image }}{{ $img = . | relURL }}{{ end }}
-      {{ if not $img }}{{ with .Resources.GetMatch "{index,cover,thumbnail,preview}.*" }}{{ $img = .RelPermalink }}{{ end }}{{ end }}
-      {{ if $img }}
-        <img src="{{ $img }}" alt="{{ .Title }} preview" loading="lazy">
+      {{ $imgs := partial "project-images.html" . }}
+      {{ if $imgs }}
+        {{ partial "slideshow.html" (dict "images" $imgs "alt" (printf "%s preview" .Title)) }}
       {{ else }}
         <span class="pc-ph" aria-hidden="true">{{ substr .Title 0 1 }}</span>
       {{ end }}

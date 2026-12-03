@@ -1,0 +1,11 @@
+{{- /* Thumbnail slideshow. ctx: {images: slice of URLs, alt: string}.
+JS (data-slideshow) cross-fades slides and wires the dots; a single image renders static. */ -}}
+{{- $alt := .alt -}}
+<div class="slideshow" data-slideshow>
+  <div class="ss-stage">
+    {{- range $i, $u := .images }}<img src="{{ $u }}" alt="{{ $alt }}{{ if gt (len $.images) 1 }} {{ add $i 1 }}{{ end }}"{{ if eq $i 0 }} class="is-active"{{ end }} loading="lazy">{{ end -}}
+  </div>
+  {{- if gt (len .images) 1 }}
+  <div class="ss-dots">{{ range $i, $u := .images }}<button type="button" class="ss-dot{{ if eq $i 0 }} is-active{{ end }}" aria-label="Slide {{ add $i 1 }}"></button>{{ end }}</div>
+  {{- end }}
+</div>

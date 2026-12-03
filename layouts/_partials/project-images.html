@@ -1,0 +1,9 @@
+{{- /* Resolve a page's 'image' list (array of bundle filenames or paths)
+to a slice of URLs. Each entry is matched as a page resource, falling back to
+relURL for absolute/external paths. */ -}}
+{{- $p := . -}}
+{{- $urls := slice -}}
+{{- range $f := .Params.image -}}
+  {{- with $p.Resources.GetMatch $f }}{{ $urls = $urls | append .RelPermalink }}{{ else }}{{ $urls = $urls | append (relURL $f) }}{{ end -}}
+{{- end -}}
+{{- return $urls -}}

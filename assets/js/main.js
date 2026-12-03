@@ -18,7 +18,7 @@ if (tocLinks.length) {
         active.classList.add("active");
       });
     },
-    { rootMargin: "0px 0px -75% 0px", threshold: 0 }
+    { rootMargin: "0px 0px -75% 0px", threshold: 0 },
   );
   document.querySelectorAll(".prose h2, .prose h3").forEach((h) => {
     if (h.id) spy.observe(h);
@@ -28,7 +28,8 @@ if (tocLinks.length) {
 // Hero fills the viewport below the top chrome (banner + sticky header).
 const hero = document.querySelector(".hero");
 if (hero) {
-  const setChrome = () => root.style.setProperty("--chrome", hero.offsetTop + "px");
+  const setChrome = () =>
+    root.style.setProperty("--chrome", hero.offsetTop + "px");
   setChrome();
   addEventListener("resize", setChrome);
 }
@@ -47,7 +48,15 @@ if (toggle && nav) {
 (() => {
   const grids = document.querySelectorAll(".blog-bento");
   if (!grids.length) return;
-  const reset = ["bc-1x1", "bc-2x1", "bc-1x2", "bc-2x2", "fill-accent", "fill-lime", "fill-pink"];
+  const reset = [
+    "bc-1x1",
+    "bc-2x1",
+    "bc-1x2",
+    "bc-2x2",
+    "fill-accent",
+    "fill-lime",
+    "fill-pink",
+  ];
   const shapes = ["bc-1x1", "bc-1x1", "bc-2x1", "bc-2x1", "bc-1x2", "bc-2x2"];
   const fills = ["fill-accent", "fill-lime", "fill-pink"];
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -67,7 +76,10 @@ if (toggle && nav) {
   if (!bar || !post) return;
   const update = () => {
     const total = post.offsetHeight - innerHeight;
-    const scrolled = Math.min(Math.max(-post.getBoundingClientRect().top, 0), Math.max(total, 0));
+    const scrolled = Math.min(
+      Math.max(-post.getBoundingClientRect().top, 0),
+      Math.max(total, 0),
+    );
     bar.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + "%";
   };
   update();
@@ -92,7 +104,10 @@ if (toggle && nav) {
   const pick = () => ways[Math.floor(Math.random() * ways.length)];
   svg.querySelectorAll(".iso-block").forEach((b) => {
     const w = pick();
-    const set = (sel, c) => { const el = b.querySelector(sel); if (el) el.setAttribute("fill", c); };
+    const set = (sel, c) => {
+      const el = b.querySelector(sel);
+      if (el) el.setAttribute("fill", c);
+    };
     set(".f-top", w[0]);
     set(".f-left", w[1]);
     set(".f-right", "#FFFFFF");
@@ -102,3 +117,30 @@ if (toggle && nav) {
     a.setAttribute(a.getAttribute("fill") === "none" ? "stroke" : "fill", c);
   });
 })();
+
+// Thumbnail slideshows: crossfade through slides, auto-advance, dot nav.
+document.querySelectorAll("[data-slideshow]").forEach((ss) => {
+  const slides = [...ss.querySelectorAll(".ss-stage img")];
+  if (slides.length < 2) return;
+  const dots = [...ss.querySelectorAll(".ss-dot")];
+  let i = 0,
+    timer;
+  const show = (n) => {
+    slides[i].classList.remove("is-active");
+    dots[i]?.classList.remove("is-active");
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add("is-active");
+    dots[i]?.classList.add("is-active");
+  };
+  const play = () => {
+    clearInterval(timer);
+    timer = setInterval(() => show(i + 1), 5000);
+  };
+  dots.forEach((d, n) =>
+    d.addEventListener("click", () => {
+      show(n);
+      play();
+    }),
+  );
+  play();
+});

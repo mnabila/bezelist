@@ -18,6 +18,10 @@
       </div>
     </header>
 
+    {{ with partial "project-images.html" . }}
+      <div class="wrap article-banner">{{ partial "slideshow.html" (dict "images" . "alt" (printf "%s banner" $.Title)) }}</div>
+    {{ end }}
+
     <section class="section post-body">
       <div class="wrap post-layout{{ if $hasToc }} has-toc{{ end }}">
         {{ if $hasToc }}
